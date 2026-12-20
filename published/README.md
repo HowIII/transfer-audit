@@ -75,8 +75,16 @@ are used: 32 anchors and 178 test perturbations.
 | Priors, settings and splits | `cache.tar.gz` from [Zenodo record 15587986](https://doi.org/10.5281/zenodo.15587986) |
 | Cells | `replogle_concat.h5ad`, see `data/README.md` |
 
-`PRESAGE` in the commands is a clone of [Genentech/PRESAGE](https://github.com/Genentech/PRESAGE) in which the
-archive was unpacked with `src/prep_dataset_utils/unpack_cache.sh`.
+Get the PRESAGE code and its data archive:
+
+```bash
+git clone https://github.com/Genentech/PRESAGE && cd PRESAGE
+git checkout 2c7b231c60cf110c4aab0acf8ecd2c2b3268fffb
+wget -c -O cache.tar.gz "https://zenodo.org/records/15587986/files/cache.tar.gz?download=1"
+./src/prep_dataset_utils/unpack_cache.sh
+```
+
+`--presage PRESAGE` in the commands of this file, for TabICL as well, is the path of this folder.
 
 The versions used were Python 3.12.13, torch 2.11.0, pytorch-lightning 2.6.1, torch-geometric 2.5.2,
 numpy 2.4.4, scipy 1.17.1, scikit-learn 1.8.0, scanpy 1.12.1 and anndata 0.12.10.
