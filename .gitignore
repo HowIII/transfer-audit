@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.localdata/
+/data/crispri/
+/data/encoders/
+/data/sciplex3/
+/data/drugmatrix/
+/data/raw/
+/figures/
+/raw/
+/work/

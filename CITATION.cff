@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "transfer-audit: code and results for the correspondence-breaking audit of few-shot perturbation transfer"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Zhang
+    given-names: Zheyu
+  - family-names: Huang
+    given-names: Yuanhao
+  - family-names: Liu
+    given-names: Jie
+preferred-citation:
+  type: conference-paper
+  title: "Few-Shot Adaptation Gain Cannot by Itself Identify Perturbation-Specific Transfer: A Correspondence-Breaking Audit"
+  authors:
+    - family-names: Zhang
+      given-names: Zheyu
+    - family-names: Huang
+      given-names: Yuanhao
+    - family-names: Liu
+      given-names: Jie
+  conference:
+    name: "KDD 2027"
+  year: 2027

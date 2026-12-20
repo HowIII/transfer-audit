@@ -1,0 +1,5 @@
+direction,mean_slope,mean_slope_shuffled
+k562_to_rpe1,-0.737547,-0.947381
+rpe1_to_k562,-0.842344,-0.964856
+hepg2_to_jurkat,-0.825418,-0.954879
+jurkat_to_hepg2,-0.83461,-0.969688
