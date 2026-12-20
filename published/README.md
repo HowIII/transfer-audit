@@ -17,15 +17,15 @@ from the root of the repository.
 
 ## TabICL
 
-| | Source | License |
-|---|---|---|
-| Workflow | [royerlab/tfm-perturbation](https://github.com/royerlab/tfm-perturbation), commit `c7b2786c2aee946db1da442c39ad1d9bdb303d14` | MIT |
-| Model | `tabicl` 2.0.1 from PyPI | BSD 3-Clause |
-| Checkpoint | `tabicl-regressor-v2-20260212.ckpt` from [jingang/TabICL](https://huggingface.co/jingang/TabICL) | BSD 3-Clause |
-| HepG2 and Jurkat | [GEO GSE264667](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264667), the two `raw_singlecell_01.h5ad` files | see GEO |
-| K562 and RPE1 | [Zenodo record 7041849](https://zenodo.org/records/7041849), files `ReplogleWeissman2022_K562_essential.h5ad`, `ReplogleWeissman2022_K562_gwps.h5ad` and `ReplogleWeissman2022_rpe1.h5ad` | CC BY 4.0 |
-| Melanoma cells | [Zenodo record 13350497](https://zenodo.org/records/13350497), file `FrangiehIzar2021_RNA.h5ad` | CC BY 4.0 |
-| Gene priors and splits | PRESAGE data archive, see below | CC BY-NC 4.0 (priors), CC BY 4.0 (splits) |
+| | Source |
+|---|---|
+| Workflow | [royerlab/tfm-perturbation](https://github.com/royerlab/tfm-perturbation), commit `c7b2786c2aee946db1da442c39ad1d9bdb303d14` |
+| Model | `tabicl` 2.0.1 from PyPI |
+| Checkpoint | `tabicl-regressor-v2-20260212.ckpt` from [jingang/TabICL](https://huggingface.co/jingang/TabICL) |
+| HepG2 and Jurkat | [GEO GSE264667](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264667), the two `raw_singlecell_01.h5ad` files |
+| K562 and RPE1 | [Zenodo record 7041849](https://zenodo.org/records/7041849), files `ReplogleWeissman2022_K562_essential.h5ad`, `ReplogleWeissman2022_K562_gwps.h5ad` and `ReplogleWeissman2022_rpe1.h5ad` |
+| Melanoma cells | [Zenodo record 13350497](https://zenodo.org/records/13350497), file `FrangiehIzar2021_RNA.h5ad` |
+| Gene priors and splits | PRESAGE data archive, see below |
 
 The versions used were Python 3.12.13, torch 2.11.0, numpy 2.4.4, scikit-learn 1.8.0, scanpy 1.12.1 and
 anndata 0.12.10.
@@ -69,22 +69,21 @@ are used: 32 anchors and 178 test perturbations.
 
 ## PRESAGE
 
-| | Source | License |
-|---|---|---|
-| Code | [Genentech/PRESAGE](https://github.com/Genentech/PRESAGE), commit `2c7b231c60cf110c4aab0acf8ecd2c2b3268fffb` | Genentech Non-Commercial Software License 1.0 |
-| Priors, settings and splits | `cache.tar.gz` from [Zenodo record 15587986](https://doi.org/10.5281/zenodo.15587986) | CC BY-NC 4.0 (priors), CC BY 4.0 (data and splits) |
-| Cells | `replogle_concat.h5ad`, see `data/README.md` | none listed |
+| | Source |
+|---|---|
+| Code | [Genentech/PRESAGE](https://github.com/Genentech/PRESAGE), commit `2c7b231c60cf110c4aab0acf8ecd2c2b3268fffb` |
+| Priors, settings and splits | `cache.tar.gz` from [Zenodo record 15587986](https://doi.org/10.5281/zenodo.15587986) |
+| Cells | `replogle_concat.h5ad`, see `data/README.md` |
 
-The PRESAGE license permits non-commercial use only. This repository contains no PRESAGE code or priors.
-`PRESAGE` in the commands is a copy of the code in which the archive was unpacked with
-`src/prep_dataset_utils/unpack_cache.sh`.
+`PRESAGE` in the commands is a clone of [Genentech/PRESAGE](https://github.com/Genentech/PRESAGE) in which the
+archive was unpacked with `src/prep_dataset_utils/unpack_cache.sh`.
 
 The versions used were Python 3.12.13, torch 2.11.0, pytorch-lightning 2.6.1, torch-geometric 2.5.2,
 numpy 2.4.4, scipy 1.17.1, scikit-learn 1.8.0, scanpy 1.12.1 and anndata 0.12.10.
 
 Priors. The model uses the 40 files listed in `sample_files/prior_files/sample.knowledge_experimental.txt`
 of the PRESAGE code. They derive from MSigDB, STRING, the Periscope screens, BioGPT, DepMap 24Q2, ESM2,
-Funk et al. and GenePT. The README of the Zenodo record gives the reference and license of each.
+Funk et al. and GenePT. The README of the Zenodo record gives the reference of each.
 
 Settings. The released settings of the source line are used: learning rate 0.00082 from HepG2 to Jurkat
 and 0.00146 from Jurkat to HepG2, weight decay 1e-15 and batch size 16. Training runs for at most 1,000
@@ -107,10 +106,10 @@ One fit took between 36 and 102 seconds on one GPU.
 
 ## STATE
 
-| | Source | License |
-|---|---|---|
-| Code | [arcinstitute/state](https://github.com/arcinstitute/state), commit `4fbfbecd1e6f0e2d151e06fdbf08549d9fbf3ecf` (arc-state 0.10.4) | CC BY-NC-SA 4.0 |
-| Cells and STATE embeddings | `replogle_concat.h5ad`, see `data/README.md` | none listed |
+| | Source |
+|---|---|
+| Code | [arcinstitute/state](https://github.com/arcinstitute/state), commit `4fbfbecd1e6f0e2d151e06fdbf08549d9fbf3ecf` (arc-state 0.10.4) |
+| Cells and STATE embeddings | `replogle_concat.h5ad`, see `data/README.md` |
 
 The transition model of STATE is trained on all perturbations of the source line and on the cells of the
 32 anchors in the new line. The inputs are the STATE embeddings in the released file, and the output is the

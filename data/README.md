@@ -19,7 +19,6 @@ The experiments read the same folders. Set `TRANSFER_AUDIT_DATA` to read them fr
 - Source: [arcinstitute/State-Replogle-Filtered](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered)
   on Hugging Face, revision `d790193bb2c93726541a75ca3fa873a92ed44da5`, file `replogle_concat.h5ad`
   (30 GB). It holds log-normalized expression of 643,413 cells and 6,546 genes.
-- License: none was listed with the dataset. Download the file from the source.
 
 ```bash
 hf download arcinstitute/State-Replogle-Filtered replogle_concat.h5ad --repo-type dataset \
@@ -36,7 +35,6 @@ Each response matrix holds perturbations by genes in float32, in the order of `t
 
 - Source: scPerturb version 1.4, [Zenodo record 13350497](https://zenodo.org/records/13350497), file
   `SrivatsanTrapnell2020_sciplex3.h5ad` (2.5 GB). The original study is Srivatsan et al. (2020).
-- License: CC BY 4.0.
 
 ```bash
 wget -P raw https://zenodo.org/records/13350497/files/SrivatsanTrapnell2020_sciplex3.h5ad
@@ -49,7 +47,6 @@ python data_preparation/sciplex3_responses.py raw/SrivatsanTrapnell2020_sciplex3
 
 - Source: [Zenodo record 21433031](https://zenodo.org/records/21433031), files `liver.rds` (489 MB)
   and `kidney.rds` (309 MB), derived from [DrugMatrix](https://ntp.niehs.nih.gov/data/drugmatrix).
-- License: CC BY 4.0.
 
 ```bash
 wget -P raw https://zenodo.org/records/21433031/files/liver.rds https://zenodo.org/records/21433031/files/kidney.rds
@@ -70,11 +67,6 @@ and `control_mean_view0` (the two control halves by 2,048).
 |---|---|---|
 | Weights | [arcinstitute/SE-600M](https://huggingface.co/arcinstitute/SE-600M), revision `5a9a80f44f7ce32ce57059933ef0d735d7c10ce5` | [tahoebio/Tahoe-x1](https://huggingface.co/tahoebio/Tahoe-x1), revision `d218a580b9c2500ae9dfc8367a398545e6f017a8`, folder `1b-model` |
 | Code | [arcinstitute/state](https://github.com/arcinstitute/state), commit `4fbfbecd1e6f0e2d151e06fdbf08549d9fbf3ecf` | [tahoebio/tahoe-x1](https://github.com/tahoebio/tahoe-x1), commit `7dfe74fef44c926ec8b32965da729525d6f3b545` |
-| License of the weights | Arc Research Institute State Model Non-Commercial License | Apache 2.0 |
-| License of the code | CC BY-NC-SA 4.0 | Apache 2.0 |
-
-The STATE model license requires that shared embeddings come with a citation of Adduri et al. (2025),
-"Predicting cellular responses to perturbation across diverse contexts with State".
 
 ```bash
 hf download arcinstitute/SE-600M config.yaml model.safetensors protein_embeddings.pt \
